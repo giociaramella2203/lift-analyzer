@@ -44,6 +44,11 @@ consistency matter well beyond lifting.
 The project began as a tool for my own squat, bench and deadlift videos (rep counting, joint angles, a per-rep consistency
 check; all 28 real reps were found). The occlusion question turned out to be the more interesting part.
 
+`src/metrics/rep_report.py` turns that into a per-rep table (consistency of each rep, timings) and adds one column a plain rep table would leave out:
+how much the ascent-based numbers of that rep could be off if a plate covers the knee, read from
+the controlled test below. It is a statement of exposure, not a detection and not a technique score; no part of it is
+validated as coaching. Example: [docs/rep_report_deadlift_plates.md](docs/rep_report_deadlift_plates.md).
+
 ## What I measured
 
 Setup: one lifter, four clips filmed from the side with a phone (a deadlift set with plates, one with an empty bar, squat and
@@ -152,7 +157,7 @@ mostly an artefact of how I removed the constant offset. Both are explained in [
 | Path | Content |
 |---|---|
 | `src/pose/` | pose extraction (MediaPipe, RTMPose), point tracker, export for the 3D lifter |
-| `src/metrics/` | angles and rep logic, labelling tool, evaluation scripts (`eval_gap.py` is the main metric) |
+| `src/metrics/` | angles and rep logic, per-rep report with exposure column (`rep_report.py`), labelling tool, evaluation scripts (`eval_gap.py` is the main metric) |
 | `src/fit3d/` | Fit3D occlusion experiment: `run_pose.py` (models on clean and disc-occluded frames), `eval_occlusion.py` (main evaluation), and follow-up scripts for posture, repair, HMR2.0 and clips (see [docs/SCRIPTS.md](docs/SCRIPTS.md)) |
 | `labels/` | my hand labels (CSV); `labels/strict/` is a pass with a written rule |
 | `notebooks/` | Colab notebooks: the 2D-to-3D lifter, and HMR2.0 on Fit3D frames and clips |

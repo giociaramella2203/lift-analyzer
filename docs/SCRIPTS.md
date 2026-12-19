@@ -9,6 +9,11 @@ Everything runs on CPU, except the point tracker and the 2D-to-3D lifter, which 
 3. `src/metrics/lift_reps.py`: joint-angle curve per lift (squat: knee, deadlift: hip, bench: elbow),
    rep segmentation, and a separate "hold" phase so a pause at the bottom is not counted as slow lifting.
 4. `src/metrics/hud_video.py`: rep counter and a one-line check per rep drawn on the video.
+   `src/metrics/rep_report.py`: per-rep table (CSV, Markdown, figure) with the same consistency check plus an
+   "exposure" column: the hip-angle shift that a plate-sized disc over the knee caused in the Fit3D test at the posture of
+   that rep's ascent (deadlift only). It says how large the error is when the knee is covered, not whether it was covered.
+   With both `outputs/<clip>` and `outputs/<clip>_rtm` present it also prints the RTMPose knee score and the
+   MediaPipe-RTMPose knee distance per ascent, as raw numbers (no threshold, see RESULTS.md section 9).
 5. `src/metrics/jitter.py`, `compare_models.py`, `knee_paths.py`: noise estimate, MediaPipe vs RTMPose
    comparison, and left/right knee trajectories.
 6. `src/pose/track_knee.py`, `src/pose/hold_knee.py`, `src/metrics/show_track.py`: point-tracker experiment (needs a GPU,
@@ -28,6 +33,7 @@ Everything runs on CPU, except the point tracker and the 2D-to-3D lifter, which 
 ```
 python src/pose/extract_mediapipe.py data/raw/<clip>.mp4
 python src/metrics/lift_reps.py outputs/<clip>/mediapipe_keypoints.npz --lift deadlift
+python src/metrics/rep_report.py <clip> --lift deadlift --ignore 1
 python src/metrics/hud_video.py <clip> --lift deadlift
 python src/pose/extract_rtmpose.py data/raw/<clip>.mp4 --mode balanced
 python src/metrics/compare_models.py <clip> --lift deadlift
